@@ -1,23 +1,4 @@
-/* tracker.js
- *
- * One file, used by BOTH sites. Add it to every page, last thing before </body>:
- *
- *   <script src="/tracker.js" defer></script>
- *
- * What it does:
- *   - Works for tracked leads (?c=<tracking_id> in the URL) AND for inbound
- *     visitors who found the site themselves (no tracking id).
- *   - Gives every browser a persistent visitor id, and every visit a session id.
- *   - Sends: page_view, interaction (first REAL human input), scroll
- *     milestones, link/button clicks, heartbeat (time on page), page_leave.
- *   - Reports a few facts about the browser so the server can spot automation.
- *
- * Label any link or button you care about with data-track="some-name":
- *   <a href="https://app.carecrest.ai/demo" data-track="hero-demo-cta">Book a demo</a>
- * Unlabelled links are still tracked, using their text/URL.
- *
- * No cookies are used. IDs live in localStorage / sessionStorage.
- */
+
 (function () {
   "use strict";
 
@@ -205,11 +186,7 @@
 
   send("page_view");
 
-  /* ---------- real human interaction ----------
-   * event.isTrusted is true only for input the browser itself generated
-   * (a real mouse, finger or keyboard). Scripts that fake events produce
-   * isTrusted = false, so those are ignored.
-   */
+
 
   function onInteraction(type) {
     return function (e) {
